@@ -1,0 +1,53 @@
+.playwrite-de-sas-guides-regular {
+  font-family: "Playwrite DE SAS Guides", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #EEF0F6 ;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1f2430 ;
+}
+/* Card */
+.card{
+    width: 520px;
+    padding: 32px;
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.heading p {
+    color: gray;
+}
+/* Add_Task */
+.Add-Task {
+    display: flex;
+    justify-content: space-between;
+}
+.Add-Task input {
+    width: 360px;
+    height: 45px;
+    padding: 12px;
+    border: 1px solid rgb(112, 110, 110);
+    border-radius: 12px;
+}
+.Add-Task button {
+    background-color: #4338CA;
+    width: 70px;
+    border: none;
+    border-radius: 12px ;
+    color: white;
+}
+
