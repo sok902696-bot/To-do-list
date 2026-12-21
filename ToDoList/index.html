@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link rel="stylesheet" href="style.css">
     
 </head>
@@ -19,22 +20,38 @@
             <button id="add" >Add</button>
         </div>
         <div class="btn">
-            <button>All</button>
+            <button class="btn-All">All</button>
             <button>Active</button>
             <button>Completed</button>
         </div>
         <ul  >
             <li>
-                <input type="checkbox"> Finish JavaScript exercise
+                <div>
+                    <input id="check" type="checkbox"> 
+                    <label for="check"> Finish JavaScript exercise</label>
+                </div>
+                    <i class="fa-regular fa-trash-can"></i>
             </li>
             <li>
-                <input type="checkbox"> Style the Add button 
+                <div>
+                    <input  id="a" type="checkbox"> 
+                    <label for="a"> Style the Add button</label>
+                </div>
+                <i class="fa-regular fa-trash-can"></i>
             </li>
             <li>
-                <input type="checkbox"> Push project to GitHub 
+                <div>
+                    <input id="b" type="checkbox">
+                    <label for="b"> Push project to GitHub</label> 
+                </div>
+                <i class="fa-regular fa-trash-can"></i>
             </li>
             <li>
-                <input type="checkbox"> Read about localStorage
+                <div>
+                    <input  id="c" type="checkbox"> 
+                    <label for="c">Read about localStorage</label>
+                </div>
+                <i class="fa-regular fa-trash-can"></i>
             </li>
         </ul>
         <div>

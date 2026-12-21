@@ -1,6 +1,6 @@
 .playwrite-de-sas-guides-regular {
   font-family: "Playwrite DE SAS Guides", cursive;
-  font-weight: 400;
+  font-weight: 400px;
   font-style: normal;
 }
 
@@ -42,6 +42,7 @@ body{
     padding: 12px;
     border: 1px solid rgb(112, 110, 110);
     border-radius: 12px;
+    outline: none;
 }
 .Add-Task button {
     background-color: #4338CA;
@@ -51,3 +52,39 @@ body{
     color: white;
 }
 
+/* btn */
+.btn button {
+    padding: 10px 10px;
+    border-radius: 20px;
+    border: 1px solid lightgray;
+    font-size: 13px;
+}
+.btn .btn-All{
+    width: 40px;
+    background-color: #4338CA;
+    color: #EEF0F6;
+    border: none;
+}
+
+/* tasks */
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px ;
+}
+
+li {
+    width: 100%;
+    background-color: whitesmoke;
+    height: 50px;
+    padding: 15px 10px;
+    border-radius: 10px;
+    font-size: larger;
+    display: flex;
+    justify-content: space-between;
+}
+input[type="checkbox"]{
+    zoom: 1.4;
+}
