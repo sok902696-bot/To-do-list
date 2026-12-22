@@ -11,8 +11,7 @@
 }
 body{
     background-color: #EEF0F6 ;
-    width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,7 +19,8 @@ body{
 }
 /* Card */
 .card{
-    width: 520px;
+    max-width: 520px;
+    width: 100%;
     padding: 32px;
     background-color: white;
     border-radius: 20px;
@@ -32,24 +32,27 @@ body{
     color: gray;
 }
 /* Add_Task */
-.Add-Task {
+.add-task {
     display: flex;
     justify-content: space-between;
 }
-.Add-Task input {
+.add-task input {
     width: 360px;
     height: 45px;
     padding: 12px;
     border: 1px solid rgb(112, 110, 110);
     border-radius: 12px;
-    outline: none;
+    
 }
-.Add-Task button {
+/* button Add */
+.add-task button {
     background-color: #4338CA;
-    width: 70px;
+    width: 80px;
     border: none;
+    font-size: medium;
     border-radius: 12px ;
     color: white;
+    cursor: pointer;
 }
 
 /* btn */
@@ -58,6 +61,7 @@ body{
     border-radius: 20px;
     border: 1px solid lightgray;
     font-size: 13px;
+    cursor: pointer;
 }
 .btn .btn-All{
     width: 40px;
@@ -86,5 +90,20 @@ li {
     justify-content: space-between;
 }
 input[type="checkbox"]{
-    zoom: 1.4;
+    width: 20px;
+    height: 20px;
+}
+/* buttun delete */
+#delete {
+    border: none;
+    font-size: large; 
+    cursor: pointer;
+}
+/* footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+}
+.footer a{
+    text-decoration: none;
 }

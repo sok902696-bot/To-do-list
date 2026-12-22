@@ -13,9 +13,9 @@
     <div class="card">
         <div class="heading" >
             <h1>My Tasks</h1>
-            <p>Friday,18 December</p>
+            <p>Friday, 18 December</p>
         </div>
-            <div class="Add-Task">
+            <div class="add-task">
             <input type="text" placeholder="Add a new task">
             <button id="add" >Add</button>
         </div>
@@ -30,33 +30,33 @@
                     <input id="check" type="checkbox"> 
                     <label for="check"> Finish JavaScript exercise</label>
                 </div>
-                    <i class="fa-regular fa-trash-can"></i>
+                    <button  id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
                     <input  id="a" type="checkbox"> 
                     <label for="a"> Style the Add button</label>
                 </div>
-                <i class="fa-regular fa-trash-can"></i>
+                <button id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
                     <input id="b" type="checkbox">
                     <label for="b"> Push project to GitHub</label> 
                 </div>
-                <i class="fa-regular fa-trash-can"></i>
+                <button  id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
-                    <input  id="c" type="checkbox"> 
+                    <input  id="c" type="checkbox" > 
                     <label for="c">Read about localStorage</label>
                 </div>
-                <i class="fa-regular fa-trash-can"></i>
+                <button id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
         </ul>
-        <div>
-            <p>3 task left</p>
-            <p><a href="#">Clear completed</a></p>
+        <div class="footer">
+            <p>3 tasks left</p>
+            <button style="border: none; background-color: white;"><a href="#">Clear completed</a></button>
         </div>
     </div>
 
