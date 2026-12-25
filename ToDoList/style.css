@@ -1,8 +1,3 @@
-.playwrite-de-sas-guides-regular {
-  font-family: "Playwrite DE SAS Guides", cursive;
-  font-weight: 400px;
-  font-style: normal;
-}
 
 *{
     margin: 0;
@@ -63,7 +58,7 @@ body{
     font-size: 13px;
     cursor: pointer;
 }
-.btn .btn-All{
+.btn .active{
     width: 40px;
     background-color: #4338CA;
     color: #EEF0F6;
@@ -94,11 +89,13 @@ input[type="checkbox"]{
     height: 20px;
 }
 /* buttun delete */
-#delete {
+.btn-delete {
     border: none;
     font-size: large; 
     cursor: pointer;
+    background-color: transparent;
 }
+
 /* footer */
 .footer {
     display: flex;

@@ -16,47 +16,59 @@
             <p>Friday, 18 December</p>
         </div>
             <div class="add-task">
-            <input type="text" placeholder="Add a new task">
+            <input type="text" aria-label="add a new task" placeholder="Add a new task">
             <button id="add" >Add</button>
         </div>
         <div class="btn">
-            <button class="btn-All">All</button>
+            <button class="active">All</button>
             <button>Active</button>
             <button>Completed</button>
         </div>
         <ul  >
             <li>
                 <div>
-                    <input id="check" type="checkbox"> 
-                    <label for="check"> Finish JavaScript exercise</label>
+                     
+                    <label > 
+                        <input type="checkbox">
+                        Finish JavaScript exercise
+                    </label>
                 </div>
-                    <button  id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
+                    <button  class="btn-delete" aria-label="delete task"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
-                    <input  id="a" type="checkbox"> 
-                    <label for="a"> Style the Add button</label>
+                    
+                    <label >
+                        <input  type="checkbox"> 
+                        Style the Add button
+                    </label>
                 </div>
-                <button id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
+                <button class="btn-delete" aria-label="delete task"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
-                    <input id="b" type="checkbox">
-                    <label for="b"> Push project to GitHub</label> 
+                    
+                    <label > 
+                        <input  type="checkbox">
+                        ush project to GitHub
+                    </label> 
                 </div>
-                <button  id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
+                <button  class="btn-delete" aria-label="delete task"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
             <li>
                 <div>
-                    <input  id="c" type="checkbox" > 
-                    <label for="c">Read about localStorage</label>
+                    
+                    <label >
+                        <input type="checkbox" > 
+                        Read about localStorage
+                    </label>
                 </div>
-                <button id="delete" aria-label="delete"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
+                <button class="btn-delete" aria-label="delete task"><i aria-hidden="true" class="fa-regular fa-trash-can"></i></button>
             </li>
         </ul>
         <div class="footer">
             <p>3 tasks left</p>
-            <button style="border: none; background-color: white;"><a href="#">Clear completed</a></button>
+            <button style="border: none; background-color: white;">Clear completed</button>
         </div>
     </div>
 
