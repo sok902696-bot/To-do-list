@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy birthday</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap");
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        padding: 24px;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        font-family: "Baloo 2", system-ui, sans-serif;
+        text-align: center;
+        background: #2b1e5c;
+        color: #fff6e9;
+        transition: background 0.6s;
+      }
+      body.wished {
+        background: #6a2a78;
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 3.6rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+      }
+
+      .cake {
+        width: min(320px, 90vw);
+        padding-top: 70px;
+      }
+      .candles {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        position: relative;
+        z-index: 1;
+      }
+      .candle {
+        width: 12px;
+        height: 48px;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        position: relative;
+        border-radius: 3px;
+        background: repeating-linear-gradient(
+          45deg,
+          #5ed3d0 0 6px,
+          #fff 6px 12px
+        );
+      }
+      .candle::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        bottom: 100%;
+        width: 16px;
+        height: 24px;
+        border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+        background: #ffd23f;
+        box-shadow: 0 0 18px 6px #ff9f1c99;
+        animation: flicker 0.5s infinite alternate;
+      }
+      .candle.out::after {
+        display: none;
+      }
+      @keyframes flicker {
+        to {
+          transform: scale(0.85, 1.1) rotate(4deg);
+        }
+      }
+      .layer {
+        margin: 0 auto;
+        height: 70px;
+        border-radius: 14px;
+        position: relative;
+        background: linear-gradient(#fff1d6 0 20px, #ff6f91 20px);
+      }
+      .top {
+        width: 70%;
+      }
+      .bottom {
+        height: 85px;
+        background: linear-gradient(#fff1d6 0 22px, #8a4b3a 22px);
+      }
+      .plate {
+        height: 14px;
+        width: 112%;
+        margin-left: -6%;
+        border-radius: 50%;
+        background: #cfd3ee;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      input,
+      .controls button {
+        font:
+          500 1rem "Baloo 2",
+          system-ui,
+          sans-serif;
+        padding: 9px 16px;
+        border-radius: 30px;
+        border: 0;
+      }
+      input {
+        background: #fff;
+        color: #222;
+        width: 170px;
+      }
+      input.age {
+        width: 90px;
+      }
+      .controls button {
+        background: #ffd23f;
+        color: #2b1e5c;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #5ed3d0;
+        outline-offset: 2px;
+      }
+
+      .confetti,
+      .balloon {
+        position: fixed;
+        pointer-events: none;
+      }
+      .confetti {
+        top: -12px;
+        width: 8px;
+        height: 14px;
+        animation: fall 3s linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(105vh) rotate(720deg);
+        }
+      }
+      .balloon {
+        bottom: -90px;
+        width: 50px;
+        height: 64px;
+        border-radius: 50%;
+        border: 0;
+        pointer-events: auto;
+        cursor: pointer;
+        animation: rise 8s linear forwards;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-120vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Happy birthday!</h1>
+    <p id="msg">Tap a candle or press “Blow candles”.</p>
+
+    <div class="cake">
+      <div class="candles" id="candles"></div>
+      <div class="layer top"></div>
+      <div class="layer bottom"></div>
+      <div class="plate"></div>
+    </div>
+
+    <div class="controls">
+      <input
+        id="name"
+        placeholder="Friend’s name"
+        aria-label="Name"
+        maxlength="30"
+      />
+      <input
+        id="age"
+        class="age"
+        type="number"
+        min="1"
+        max="120"
+        placeholder="Age"
+        aria-label="Age"
+      />
+      <button id="blow">Blow candles</button>
+      <button id="relight">Light again</button>
+      <button id="song">Play song</button>
+      <button id="balloons">Send balloons</button>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const colors = ["#ff6f91", "#ffd23f", "#5ed3d0", "#9bde7e", "#ff9f1c"];
+      const random = (list) => list[Math.floor(Math.random() * list.length)];
+
+      function makeCandles(count) {
+        $("candles").innerHTML = "";
+        for (let i = 0; i < count; i++) {
+          const c = document.createElement("button");
+          c.className = "candle";
+          c.setAttribute("aria-label", "Blow out candle " + (i + 1));
+          c.onclick = () => {
+            c.classList.add("out");
+            checkWish();
+          };
+          $("candles").appendChild(c);
+        }
+        document.body.classList.remove("wished");
+        $("msg").textContent = "Tap a candle or press “Blow candles”.";
+      }
+
+      function checkWish() {
+        if (document.querySelector(".candle:not(.out)")) return;
+        if (document.body.classList.contains("wished")) return;
+        document.body.classList.add("wished");
+        $("msg").textContent = "Your wish is on its way!";
+        confetti();
+      }
+
+      function confetti() {
+        for (let i = 0; i < 100; i++) {
+          const p = document.createElement("div");
+          p.className = "confetti";
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.background = random(colors);
+          p.style.animationDelay = Math.random() + "s";
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 4500);
+        }
+      }
+
+      $("name").oninput = (e) => {
+        const name = e.target.value.trim();
+        $("title").textContent = name
+          ? `Happy birthday, ${name}!`
+          : "Happy birthday!";
+      };
+      // Show at most 20 candles so they fit on the cake
+      $("age").oninput = (e) =>
+        makeCandles(Math.min(Math.max(+e.target.value || 5, 1), 20));
+      $("blow").onclick = () => {
+        document.querySelectorAll(".candle").forEach((c, i) =>
+          setTimeout(() => {
+            c.classList.add("out");
+            checkWish();
+          }, i * 120),
+        );
+      };
+      $("relight").onclick = () =>
+        makeCandles(document.querySelectorAll(".candle").length);
+
+      $("balloons").onclick = () => {
+        for (let i = 0; i < 8; i++) {
+          const b = document.createElement("button");
+          b.className = "balloon";
+          b.setAttribute("aria-label", "Pop balloon");
+          b.style.left = Math.random() * 85 + "vw";
+          b.style.background = random(colors);
+          b.style.animationDelay = Math.random() * 2 + "s";
+          b.onclick = () => b.remove();
+          document.body.appendChild(b);
+          setTimeout(() => b.remove(), 10500);
+        }
+      };
+
+      // The tune is made with the Web Audio API, so no audio file is needed
+      let audio;
+      $("song").onclick = () => {
+        audio = audio || new AudioContext();
+        audio.resume();
+        const notes = [
+          [392, 0.75],
+          [392, 0.25],
+          [440, 1],
+          [392, 1],
+          [523, 1],
+          [494, 2],
+          [392, 0.75],
+          [392, 0.25],
+          [440, 1],
+          [392, 1],
+          [587, 1],
+          [523, 2],
+          [392, 0.75],
+          [392, 0.25],
+          [784, 1],
+          [659, 1],
+          [523, 1],
+          [494, 1],
+          [440, 2],
+          [698, 0.75],
+          [698, 0.25],
+          [659, 1],
+          [523, 1],
+          [587, 1],
+          [523, 2],
+        ];
+        let time = audio.currentTime;
+        $("song").disabled = true;
+        for (const [freq, beats] of notes) {
+          const length = beats * 0.45;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.25, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + length);
+          osc.connect(gain).connect(audio.destination);
+          osc.start(time);
+          osc.stop(time + length);
+          time += length;
+        }
+        setTimeout(
+          () => ($("song").disabled = false),
+          (time - audio.currentTime) * 1000,
+        );
+      };
+
+      makeCandles(5);
+    </script>
+  </body>
+</html>
